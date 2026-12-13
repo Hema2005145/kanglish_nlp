@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kanglish_vocabulary.sqlite3
+kanglish_vocabulary.sqlite3-shm
+kanglish_vocabulary.sqlite3-wal
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+

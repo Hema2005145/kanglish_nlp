@@ -1,0 +1,496 @@
+{
+  "research_question": "Does Kanglish text normalization improve downstream NLP performance on Romanized Kannada-English code-mixed text?",
+  "experiments": [
+    {
+      "task": "Sentiment Analysis (LogReg)",
+      "dataset": "DravidianCodeMix Kannada Sentiment",
+      "classifier": "LogisticRegression",
+      "train_samples": 5874,
+      "test_samples": 661,
+      "train_texts_modified_by_normalization": 4840,
+      "test_texts_modified_by_normalization": 527,
+      "original": {
+        "labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "accuracy": 0.711,
+        "accuracy_95ci": [
+          0.6753,
+          0.7443
+        ],
+        "precision_macro": 0.6793,
+        "recall_macro": 0.6493,
+        "f1_macro": 0.6596,
+        "precision_weighted": 0.7028,
+        "recall_weighted": 0.711,
+        "f1_weighted": 0.7026,
+        "confusion_matrix": [
+          [
+            305,
+            28,
+            25
+          ],
+          [
+            36,
+            89,
+            19
+          ],
+          [
+            63,
+            20,
+            76
+          ]
+        ],
+        "classification_report_dict": {
+          "Positive": {
+            "precision": 0.754950495049505,
+            "recall": 0.8519553072625698,
+            "f1-score": 0.800524934383202,
+            "support": 358.0
+          },
+          "Negative": {
+            "precision": 0.6496350364963503,
+            "recall": 0.6180555555555556,
+            "f1-score": 0.6334519572953736,
+            "support": 144.0
+          },
+          "Neutral": {
+            "precision": 0.6333333333333333,
+            "recall": 0.4779874213836478,
+            "f1-score": 0.5448028673835126,
+            "support": 159.0
+          },
+          "accuracy": 0.7110438729198184,
+          "macro avg": {
+            "precision": 0.6793062882930628,
+            "recall": 0.6493327614005912,
+            "f1-score": 0.6595932530206962,
+            "support": 661.0
+          },
+          "weighted avg": {
+            "precision": 0.702752984089557,
+            "recall": 0.7110438729198184,
+            "f1-score": 0.7026152258301038,
+            "support": 661.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n    Positive       0.75      0.85      0.80       358\n    Negative       0.65      0.62      0.63       144\n     Neutral       0.63      0.48      0.54       159\n\n    accuracy                           0.71       661\n   macro avg       0.68      0.65      0.66       661\nweighted avg       0.70      0.71      0.70       661\n"
+      },
+      "normalized": {
+        "labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "accuracy": 0.705,
+        "accuracy_95ci": [
+          0.6691,
+          0.7385
+        ],
+        "precision_macro": 0.6708,
+        "recall_macro": 0.6424,
+        "f1_macro": 0.6526,
+        "precision_weighted": 0.6967,
+        "recall_weighted": 0.705,
+        "f1_weighted": 0.6972,
+        "confusion_matrix": [
+          [
+            303,
+            29,
+            26
+          ],
+          [
+            39,
+            85,
+            20
+          ],
+          [
+            60,
+            21,
+            78
+          ]
+        ],
+        "classification_report_dict": {
+          "Positive": {
+            "precision": 0.753731343283582,
+            "recall": 0.8463687150837989,
+            "f1-score": 0.7973684210526316,
+            "support": 358.0
+          },
+          "Negative": {
+            "precision": 0.6296296296296297,
+            "recall": 0.5902777777777778,
+            "f1-score": 0.6093189964157706,
+            "support": 144.0
+          },
+          "Neutral": {
+            "precision": 0.6290322580645161,
+            "recall": 0.49056603773584906,
+            "f1-score": 0.5512367491166078,
+            "support": 159.0
+          },
+          "accuracy": 0.7049924357034796,
+          "macro avg": {
+            "precision": 0.6707977436592426,
+            "recall": 0.6424041768658085,
+            "f1-score": 0.65264138886167,
+            "support": 661.0
+          },
+          "weighted avg": {
+            "precision": 0.6966998738191333,
+            "recall": 0.7049924357034796,
+            "f1-score": 0.6971958749323052,
+            "support": 661.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n    Positive       0.75      0.85      0.80       358\n    Negative       0.63      0.59      0.61       144\n     Neutral       0.63      0.49      0.55       159\n\n    accuracy                           0.70       661\n   macro avg       0.67      0.64      0.65       661\nweighted avg       0.70      0.70      0.70       661\n"
+      },
+      "delta": {
+        "accuracy": -0.006,
+        "precision_macro": -0.0085,
+        "recall_macro": -0.0069,
+        "f1_macro": -0.007
+      }
+    },
+    {
+      "task": "Sentiment Analysis (LinearSVC)",
+      "dataset": "DravidianCodeMix Kannada Sentiment",
+      "classifier": "LinearSVC",
+      "train_samples": 5874,
+      "test_samples": 661,
+      "train_texts_modified_by_normalization": 4840,
+      "test_texts_modified_by_normalization": 527,
+      "original": {
+        "labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "accuracy": 0.6974,
+        "accuracy_95ci": [
+          0.6613,
+          0.7312
+        ],
+        "precision_macro": 0.6538,
+        "recall_macro": 0.6419,
+        "f1_macro": 0.6461,
+        "precision_weighted": 0.6906,
+        "recall_weighted": 0.6974,
+        "f1_weighted": 0.6925,
+        "confusion_matrix": [
+          [
+            295,
+            33,
+            30
+          ],
+          [
+            31,
+            88,
+            25
+          ],
+          [
+            56,
+            25,
+            78
+          ]
+        ],
+        "classification_report_dict": {
+          "Positive": {
+            "precision": 0.7722513089005235,
+            "recall": 0.8240223463687151,
+            "f1-score": 0.7972972972972973,
+            "support": 358.0
+          },
+          "Negative": {
+            "precision": 0.6027397260273972,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.6068965517241379,
+            "support": 144.0
+          },
+          "Neutral": {
+            "precision": 0.5864661654135338,
+            "recall": 0.49056603773584906,
+            "f1-score": 0.5342465753424658,
+            "support": 159.0
+          },
+          "accuracy": 0.697428139183056,
+          "macro avg": {
+            "precision": 0.6538190667804847,
+            "recall": 0.6418998317385585,
+            "f1-score": 0.6461468081213003,
+            "support": 661.0
+          },
+          "weighted avg": {
+            "precision": 0.6906332971786453,
+            "recall": 0.697428139183056,
+            "f1-score": 0.6925427252044785,
+            "support": 661.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n    Positive       0.77      0.82      0.80       358\n    Negative       0.60      0.61      0.61       144\n     Neutral       0.59      0.49      0.53       159\n\n    accuracy                           0.70       661\n   macro avg       0.65      0.64      0.65       661\nweighted avg       0.69      0.70      0.69       661\n"
+      },
+      "normalized": {
+        "labels": [
+          "Positive",
+          "Negative",
+          "Neutral"
+        ],
+        "accuracy": 0.6989,
+        "accuracy_95ci": [
+          0.6629,
+          0.7327
+        ],
+        "precision_macro": 0.6589,
+        "recall_macro": 0.6498,
+        "f1_macro": 0.6532,
+        "precision_weighted": 0.6948,
+        "recall_weighted": 0.6989,
+        "f1_weighted": 0.6959,
+        "confusion_matrix": [
+          [
+            290,
+            38,
+            30
+          ],
+          [
+            32,
+            88,
+            24
+          ],
+          [
+            53,
+            22,
+            84
+          ]
+        ],
+        "classification_report_dict": {
+          "Positive": {
+            "precision": 0.7733333333333333,
+            "recall": 0.8100558659217877,
+            "f1-score": 0.791268758526603,
+            "support": 358.0
+          },
+          "Negative": {
+            "precision": 0.5945945945945946,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.6027397260273972,
+            "support": 144.0
+          },
+          "Neutral": {
+            "precision": 0.6086956521739131,
+            "recall": 0.5283018867924528,
+            "f1-score": 0.5656565656565656,
+            "support": 159.0
+          },
+          "accuracy": 0.6989409984871406,
+          "macro avg": {
+            "precision": 0.6588745267006136,
+            "recall": 0.6498229546084505,
+            "f1-score": 0.653221683403522,
+            "support": 661.0
+          },
+          "weighted avg": {
+            "precision": 0.6947920781401016,
+            "recall": 0.6989409984871406,
+            "f1-score": 0.6959275794854206,
+            "support": 661.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n    Positive       0.77      0.81      0.79       358\n    Negative       0.59      0.61      0.60       144\n     Neutral       0.61      0.53      0.57       159\n\n    accuracy                           0.70       661\n   macro avg       0.66      0.65      0.65       661\nweighted avg       0.69      0.70      0.70       661\n"
+      },
+      "delta": {
+        "accuracy": 0.0015,
+        "precision_macro": 0.0051,
+        "recall_macro": 0.0079,
+        "f1_macro": 0.0071
+      }
+    },
+    {
+      "task": "Toxicity Detection (LogReg)",
+      "dataset": "DravidianCodeMix Kannada Offensive",
+      "classifier": "LogisticRegression",
+      "train_samples": 5279,
+      "test_samples": 592,
+      "train_texts_modified_by_normalization": 4267,
+      "test_texts_modified_by_normalization": 478,
+      "original": {
+        "labels": [
+          "Non-toxic language",
+          "Offensive language",
+          "Abusive language",
+          "Toxic language"
+        ],
+        "accuracy": 0.8125,
+        "accuracy_95ci": [
+          0.7791,
+          0.8419
+        ],
+        "precision_macro": 0.7395,
+        "recall_macro": 0.4856,
+        "f1_macro": 0.5389,
+        "precision_weighted": 0.7971,
+        "recall_weighted": 0.8125,
+        "f1_weighted": 0.7782,
+        "confusion_matrix": [
+          [
+            418,
+            0,
+            3,
+            5
+          ],
+          [
+            26,
+            3,
+            2,
+            2
+          ],
+          [
+            30,
+            1,
+            42,
+            2
+          ],
+          [
+            38,
+            1,
+            1,
+            18
+          ]
+        ],
+        "classification_report_dict": {
+          "Non-toxic language": {
+            "precision": 0.81640625,
+            "recall": 0.9812206572769953,
+            "f1-score": 0.8912579957356077,
+            "support": 426.0
+          },
+          "Offensive language": {
+            "precision": 0.6,
+            "recall": 0.09090909090909091,
+            "f1-score": 0.15789473684210525,
+            "support": 33.0
+          },
+          "Abusive language": {
+            "precision": 0.875,
+            "recall": 0.56,
+            "f1-score": 0.6829268292682927,
+            "support": 75.0
+          },
+          "Toxic language": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3103448275862069,
+            "f1-score": 0.4235294117647059,
+            "support": 58.0
+          },
+          "accuracy": 0.8125,
+          "macro avg": {
+            "precision": 0.7395182291666667,
+            "recall": 0.48561864394307325,
+            "f1-score": 0.5389022434026779,
+            "support": 592.0
+          },
+          "weighted avg": {
+            "precision": 0.797095826295045,
+            "recall": 0.8125,
+            "f1-score": 0.7781598827307995,
+            "support": 592.0
+          }
+        },
+        "classification_report_text": "                    precision    recall  f1-score   support\n\nNon-toxic language       0.82      0.98      0.89       426\nOffensive language       0.60      0.09      0.16        33\n  Abusive language       0.88      0.56      0.68        75\n    Toxic language       0.67      0.31      0.42        58\n\n          accuracy                           0.81       592\n         macro avg       0.74      0.49      0.54       592\n      weighted avg       0.80      0.81      0.78       592\n"
+      },
+      "normalized": {
+        "labels": [
+          "Non-toxic language",
+          "Offensive language",
+          "Abusive language",
+          "Toxic language"
+        ],
+        "accuracy": 0.8057,
+        "accuracy_95ci": [
+          0.7719,
+          0.8356
+        ],
+        "precision_macro": 0.7167,
+        "recall_macro": 0.4778,
+        "f1_macro": 0.5279,
+        "precision_weighted": 0.787,
+        "recall_weighted": 0.8057,
+        "f1_weighted": 0.7716,
+        "confusion_matrix": [
+          [
+            416,
+            0,
+            3,
+            7
+          ],
+          [
+            25,
+            3,
+            2,
+            3
+          ],
+          [
+            32,
+            1,
+            40,
+            2
+          ],
+          [
+            37,
+            1,
+            2,
+            18
+          ]
+        ],
+        "classification_report_dict": {
+          "Non-toxic language": {
+            "precision": 0.8156862745098039,
+            "recall": 0.9765258215962441,
+            "f1-score": 0.8888888888888888,
+            "support": 426.0
+          },
+          "Offensive language": {
+            "precision": 0.6,
+            "recall": 0.09090909090909091,
+            "f1-score": 0.15789473684210525,
+            "support": 33.0
+          },
+          "Abusive language": {
+            "precision": 0.851063829787234,
+            "recall": 0.5333333333333333,
+            "f1-score": 0.6557377049180327,
+            "support": 75.0
+          },
+          "Toxic language": {
+            "precision": 0.6,
+            "recall": 0.3103448275862069,
+            "f1-score": 0.4090909090909091,
+            "support": 58.0
+          },
+          "accuracy": 0.8057432432432432,
+          "macro avg": {
+            "precision": 0.7166875260742595,
+            "recall": 0.47777826835621884,
+            "f1-score": 0.527903059934984,
+            "support": 592.0
+          },
+          "weighted avg": {
+            "precision": 0.7870137502959782,
+            "recall": 0.8057432432432432,
+            "f1-score": 0.771595935098955,
+            "support": 592.0
+          }
+        },
+        "classification_report_text": "                    precision    recall  f1-score   support\n\nNon-toxic language       0.82      0.98      0.89       426\nOffensive language       0.60      0.09      0.16        33\n  Abusive language       0.85      0.53      0.66        75\n    Toxic language       0.60      0.31      0.41        58\n\n          accuracy                           0.81       592\n         macro avg       0.72      0.48      0.53       592\n      weighted avg       0.79      0.81      0.77       592\n"
+      },
+      "delta": {
+        "accuracy": -0.0068,
+        "precision_macro": -0.0228,
+        "recall_macro": -0.0078,
+        "f1_macro": -0.011
+      }
+    }
+  ]
+}

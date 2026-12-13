@@ -1,0 +1,85 @@
+{
+  "labels": [
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "accuracy": 0.7035,
+  "accuracy_95ci": [
+    0.6676,
+    0.737
+  ],
+  "precision_macro": 0.6664,
+  "recall_macro": 0.6378,
+  "f1_macro": 0.6481,
+  "precision_weighted": 0.6938,
+  "recall_weighted": 0.7035,
+  "f1_weighted": 0.6949,
+  "confusion_matrix": [
+    [
+      305,
+      25,
+      28
+    ],
+    [
+      39,
+      84,
+      21
+    ],
+    [
+      60,
+      23,
+      76
+    ]
+  ],
+  "classification_report_dict": {
+    "Positive": {
+      "precision": 0.754950495049505,
+      "recall": 0.8519553072625698,
+      "f1-score": 0.800524934383202,
+      "support": 358.0
+    },
+    "Negative": {
+      "precision": 0.6363636363636364,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.6086956521739131,
+      "support": 144.0
+    },
+    "Neutral": {
+      "precision": 0.608,
+      "recall": 0.4779874213836478,
+      "f1-score": 0.5352112676056338,
+      "support": 159.0
+    },
+    "accuracy": 0.7034795763993948,
+    "macro avg": {
+      "precision": 0.6664380438043804,
+      "recall": 0.637758687326517,
+      "f1-score": 0.648143951387583,
+      "support": 661.0
+    },
+    "weighted avg": {
+      "precision": 0.6937679892043667,
+      "recall": 0.7034795763993948,
+      "f1-score": 0.6949148138752278,
+      "support": 661.0
+    }
+  },
+  "classification_report_text": "              precision    recall  f1-score   support\n\n    Positive       0.75      0.85      0.80       358\n    Negative       0.64      0.58      0.61       144\n     Neutral       0.61      0.48      0.54       159\n\n    accuracy                           0.70       661\n   macro avg       0.67      0.64      0.65       661\nweighted avg       0.69      0.70      0.69       661\n",
+  "task": "Sentiment Analysis",
+  "dataset_name": "DravidianCodeMix (Kannada-English Sentiment)",
+  "is_demo_dataset": false,
+  "model_type": "TF-IDF (Word 1-2 + Char 3-5) + LogisticRegression",
+  "train_samples": 5874,
+  "test_samples": 661,
+  "train_distribution": {
+    "Positive": 3160,
+    "Neutral": 1374,
+    "Negative": 1340
+  },
+  "test_distribution": {
+    "Positive": 358,
+    "Neutral": 159,
+    "Negative": 144
+  }
+}

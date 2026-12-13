@@ -1,0 +1,8 @@
+﻿original_message,expected_meaning,intent,language_category,important_words,expected_clarification_behavior,native_speaker_review_status,reviewer,review_notes
+Nange Python kalibeku,I want to learn Python,learning request,mixed,Nange; kalibeku,answer the request without inventing vocabulary,needs_native_speaker_review
+Ivattu weather hegide?,How is the weather today?,weather question,mixed,Ivattu; hegide,state live weather unavailable unless a live source exists,needs_native_speaker_review
+Nanage machine learning explain madi,Explain machine learning to me,explanation request,mixed,Nanage; madi,answer directly; preserve technical phrase,needs_native_speaker_review
+This project tumba interesting ide,This project is very interesting,opinion statement,mixed,tumba; ide,respond naturally to the opinion,needs_native_speaker_review
+Naanu coding practice madbeku,I should practice coding,planning statement,mixed,Naanu; madbeku,offer useful next steps,needs_native_speaker_review
+Nale college ge barthiya?,Are you coming to college tomorrow?,yes/no question,mixed,Nale; ge; barthiya,"recognize tomorrow as temporal context, not an entity",needs_native_speaker_review
+Exam result nodi tumba bejar aaythu,I felt very sad after seeing the exam result,emotion statement,mixed,nodi; tumba; bejar; aaythu,respond empathetically without claiming certain nuance,needs_native_speaker_review

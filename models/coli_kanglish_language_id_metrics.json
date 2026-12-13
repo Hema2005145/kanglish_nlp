@@ -1,0 +1,675 @@
+{
+  "dataset": "CoLI-Kanglish@ICON2022",
+  "source": "https://sites.google.com/view/kanglishicon2022/dataset",
+  "source_schema": [
+    "word",
+    "tag"
+  ],
+  "tag_to_label": {
+    "kn": "Kannada",
+    "en": "English",
+    "en-kn": "Mixed-language",
+    "name": "Name",
+    "location": "Location",
+    "other": "Other"
+  },
+  "features": "character TF-IDF char_wb n-grams (2-5)",
+  "production_model": "logistic_regression",
+  "model_version": "coli-kanglish-char-tfidf-logreg-v1",
+  "dataset_sha256": "c6e736216c46ae496322c70d5959ac5e25542568d52ff7e6061943c60fd6aca9",
+  "split_cleaning": {
+    "train_rows_before_filtering": 14847,
+    "test_rows_before_filtering": 4585,
+    "train_exact_duplicates_removed": 88,
+    "test_exact_duplicates_removed": 8,
+    "conflicting_train_words_removed": 7,
+    "overlapping_train_words_removed": 200,
+    "train_samples": 14545,
+    "test_samples": 4577,
+    "train_test_word_overlap_after_filtering": 0
+  },
+  "train_class_distribution": {
+    "kn": 6389,
+    "en": 4357,
+    "other": 1657,
+    "en-kn": 1348,
+    "name": 698,
+    "location": 96
+  },
+  "test_class_distribution": {
+    "kn": 2193,
+    "en": 1807,
+    "name": 354,
+    "other": 100,
+    "en-kn": 93,
+    "location": 30
+  },
+  "models": {
+    "logistic_regression": {
+      "labels": [
+        "kn",
+        "en",
+        "en-kn",
+        "name",
+        "location",
+        "other"
+      ],
+      "accuracy": 0.8104,
+      "precision_macro": 0.5576,
+      "recall_macro": 0.6466,
+      "f1_macro": 0.5804,
+      "precision_weighted": 0.8561,
+      "recall_weighted": 0.8104,
+      "f1_weighted": 0.8292,
+      "confusion_matrix": [
+        [
+          1799,
+          75,
+          68,
+          111,
+          10,
+          130
+        ],
+        [
+          94,
+          1563,
+          46,
+          27,
+          2,
+          75
+        ],
+        [
+          14,
+          10,
+          66,
+          0,
+          1,
+          2
+        ],
+        [
+          50,
+          23,
+          6,
+          227,
+          5,
+          43
+        ],
+        [
+          8,
+          2,
+          0,
+          1,
+          13,
+          6
+        ],
+        [
+          27,
+          26,
+          0,
+          6,
+          0,
+          41
+        ]
+      ],
+      "classification_report_dict": {
+        "kn": {
+          "precision": 0.9031124497991968,
+          "recall": 0.8203374373005016,
+          "f1-score": 0.8597371565113501,
+          "support": 2193.0
+        },
+        "en": {
+          "precision": 0.9199529134785168,
+          "recall": 0.8649695628112894,
+          "f1-score": 0.8916143753565317,
+          "support": 1807.0
+        },
+        "en-kn": {
+          "precision": 0.3548387096774194,
+          "recall": 0.7096774193548387,
+          "f1-score": 0.4731182795698925,
+          "support": 93.0
+        },
+        "name": {
+          "precision": 0.6102150537634409,
+          "recall": 0.6412429378531074,
+          "f1-score": 0.6253443526170799,
+          "support": 354.0
+        },
+        "location": {
+          "precision": 0.41935483870967744,
+          "recall": 0.43333333333333335,
+          "f1-score": 0.4262295081967213,
+          "support": 30.0
+        },
+        "other": {
+          "precision": 0.13804713804713806,
+          "recall": 0.41,
+          "f1-score": 0.20654911838790932,
+          "support": 100.0
+        },
+        "accuracy": 0.8103561284684291,
+        "macro avg": {
+          "precision": 0.5575868505792315,
+          "recall": 0.6465934484421784,
+          "f1-score": 0.5804321317732475,
+          "support": 4577.0
+        },
+        "weighted avg": {
+          "precision": 0.8560808400838061,
+          "recall": 0.8103561284684291,
+          "f1-score": 0.8292253568734503,
+          "support": 4577.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n          kn       0.90      0.82      0.86      2193\n          en       0.92      0.86      0.89      1807\n       en-kn       0.35      0.71      0.47        93\n        name       0.61      0.64      0.63       354\n    location       0.42      0.43      0.43        30\n       other       0.14      0.41      0.21       100\n\n    accuracy                           0.81      4577\n   macro avg       0.56      0.65      0.58      4577\nweighted avg       0.86      0.81      0.83      4577\n",
+      "per_class": {
+        "kn": {
+          "label": "Kannada",
+          "precision": 0.9031,
+          "recall": 0.8203,
+          "f1": 0.8597,
+          "support": 2193
+        },
+        "en": {
+          "label": "English",
+          "precision": 0.92,
+          "recall": 0.865,
+          "f1": 0.8916,
+          "support": 1807
+        },
+        "en-kn": {
+          "label": "Mixed-language",
+          "precision": 0.3548,
+          "recall": 0.7097,
+          "f1": 0.4731,
+          "support": 93
+        },
+        "name": {
+          "label": "Name",
+          "precision": 0.6102,
+          "recall": 0.6412,
+          "f1": 0.6253,
+          "support": 354
+        },
+        "location": {
+          "label": "Location",
+          "precision": 0.4194,
+          "recall": 0.4333,
+          "f1": 0.4262,
+          "support": 30
+        },
+        "other": {
+          "label": "Other",
+          "precision": 0.138,
+          "recall": 0.41,
+          "f1": 0.2065,
+          "support": 100
+        }
+      },
+      "classifier": "logistic_regression"
+    },
+    "linear_svc": {
+      "labels": [
+        "kn",
+        "en",
+        "en-kn",
+        "name",
+        "location",
+        "other"
+      ],
+      "accuracy": 0.8298,
+      "precision_macro": 0.5775,
+      "recall_macro": 0.6136,
+      "f1_macro": 0.5824,
+      "precision_weighted": 0.8514,
+      "recall_weighted": 0.8298,
+      "f1_weighted": 0.838,
+      "confusion_matrix": [
+        [
+          1922,
+          75,
+          38,
+          62,
+          9,
+          87
+        ],
+        [
+          115,
+          1583,
+          35,
+          17,
+          2,
+          55
+        ],
+        [
+          16,
+          10,
+          64,
+          0,
+          2,
+          1
+        ],
+        [
+          93,
+          25,
+          8,
+          182,
+          5,
+          41
+        ],
+        [
+          12,
+          2,
+          0,
+          0,
+          11,
+          5
+        ],
+        [
+          39,
+          21,
+          0,
+          4,
+          0,
+          36
+        ]
+      ],
+      "classification_report_dict": {
+        "kn": {
+          "precision": 0.8748293126991352,
+          "recall": 0.8764249886000912,
+          "f1-score": 0.875626423690205,
+          "support": 2193.0
+        },
+        "en": {
+          "precision": 0.9224941724941725,
+          "recall": 0.8760376314333149,
+          "f1-score": 0.8986659097360205,
+          "support": 1807.0
+        },
+        "en-kn": {
+          "precision": 0.4413793103448276,
+          "recall": 0.6881720430107527,
+          "f1-score": 0.5378151260504201,
+          "support": 93.0
+        },
+        "name": {
+          "precision": 0.6867924528301886,
+          "recall": 0.5141242937853108,
+          "f1-score": 0.5880452342487884,
+          "support": 354.0
+        },
+        "location": {
+          "precision": 0.3793103448275862,
+          "recall": 0.36666666666666664,
+          "f1-score": 0.3728813559322034,
+          "support": 30.0
+        },
+        "other": {
+          "precision": 0.16,
+          "recall": 0.36,
+          "f1-score": 0.22153846153846155,
+          "support": 100.0
+        },
+        "accuracy": 0.829801179812104,
+        "macro avg": {
+          "precision": 0.5774675988659851,
+          "recall": 0.6135709372493561,
+          "f1-score": 0.5824287518660165,
+          "support": 4577.0
+        },
+        "weighted avg": {
+          "precision": 0.8514310174688565,
+          "recall": 0.829801179812104,
+          "f1-score": 0.8380299655940968,
+          "support": 4577.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n          kn       0.87      0.88      0.88      2193\n          en       0.92      0.88      0.90      1807\n       en-kn       0.44      0.69      0.54        93\n        name       0.69      0.51      0.59       354\n    location       0.38      0.37      0.37        30\n       other       0.16      0.36      0.22       100\n\n    accuracy                           0.83      4577\n   macro avg       0.58      0.61      0.58      4577\nweighted avg       0.85      0.83      0.84      4577\n",
+      "per_class": {
+        "kn": {
+          "label": "Kannada",
+          "precision": 0.8748,
+          "recall": 0.8764,
+          "f1": 0.8756,
+          "support": 2193
+        },
+        "en": {
+          "label": "English",
+          "precision": 0.9225,
+          "recall": 0.876,
+          "f1": 0.8987,
+          "support": 1807
+        },
+        "en-kn": {
+          "label": "Mixed-language",
+          "precision": 0.4414,
+          "recall": 0.6882,
+          "f1": 0.5378,
+          "support": 93
+        },
+        "name": {
+          "label": "Name",
+          "precision": 0.6868,
+          "recall": 0.5141,
+          "f1": 0.588,
+          "support": 354
+        },
+        "location": {
+          "label": "Location",
+          "precision": 0.3793,
+          "recall": 0.3667,
+          "f1": 0.3729,
+          "support": 30
+        },
+        "other": {
+          "label": "Other",
+          "precision": 0.16,
+          "recall": 0.36,
+          "f1": 0.2215,
+          "support": 100
+        }
+      },
+      "classifier": "linear_svc"
+    }
+  },
+  "normalization_ablation_logistic_regression": {
+    "original": {
+      "labels": [
+        "kn",
+        "en",
+        "en-kn",
+        "name",
+        "location",
+        "other"
+      ],
+      "accuracy": 0.8104,
+      "precision_macro": 0.5576,
+      "recall_macro": 0.6466,
+      "f1_macro": 0.5804,
+      "precision_weighted": 0.8561,
+      "recall_weighted": 0.8104,
+      "f1_weighted": 0.8292,
+      "confusion_matrix": [
+        [
+          1799,
+          75,
+          68,
+          111,
+          10,
+          130
+        ],
+        [
+          94,
+          1563,
+          46,
+          27,
+          2,
+          75
+        ],
+        [
+          14,
+          10,
+          66,
+          0,
+          1,
+          2
+        ],
+        [
+          50,
+          23,
+          6,
+          227,
+          5,
+          43
+        ],
+        [
+          8,
+          2,
+          0,
+          1,
+          13,
+          6
+        ],
+        [
+          27,
+          26,
+          0,
+          6,
+          0,
+          41
+        ]
+      ],
+      "classification_report_dict": {
+        "kn": {
+          "precision": 0.9031124497991968,
+          "recall": 0.8203374373005016,
+          "f1-score": 0.8597371565113501,
+          "support": 2193.0
+        },
+        "en": {
+          "precision": 0.9199529134785168,
+          "recall": 0.8649695628112894,
+          "f1-score": 0.8916143753565317,
+          "support": 1807.0
+        },
+        "en-kn": {
+          "precision": 0.3548387096774194,
+          "recall": 0.7096774193548387,
+          "f1-score": 0.4731182795698925,
+          "support": 93.0
+        },
+        "name": {
+          "precision": 0.6102150537634409,
+          "recall": 0.6412429378531074,
+          "f1-score": 0.6253443526170799,
+          "support": 354.0
+        },
+        "location": {
+          "precision": 0.41935483870967744,
+          "recall": 0.43333333333333335,
+          "f1-score": 0.4262295081967213,
+          "support": 30.0
+        },
+        "other": {
+          "precision": 0.13804713804713806,
+          "recall": 0.41,
+          "f1-score": 0.20654911838790932,
+          "support": 100.0
+        },
+        "accuracy": 0.8103561284684291,
+        "macro avg": {
+          "precision": 0.5575868505792315,
+          "recall": 0.6465934484421784,
+          "f1-score": 0.5804321317732475,
+          "support": 4577.0
+        },
+        "weighted avg": {
+          "precision": 0.8560808400838061,
+          "recall": 0.8103561284684291,
+          "f1-score": 0.8292253568734503,
+          "support": 4577.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n          kn       0.90      0.82      0.86      2193\n          en       0.92      0.86      0.89      1807\n       en-kn       0.35      0.71      0.47        93\n        name       0.61      0.64      0.63       354\n    location       0.42      0.43      0.43        30\n       other       0.14      0.41      0.21       100\n\n    accuracy                           0.81      4577\n   macro avg       0.56      0.65      0.58      4577\nweighted avg       0.86      0.81      0.83      4577\n",
+      "per_class": {
+        "kn": {
+          "label": "Kannada",
+          "f1": 0.8597
+        },
+        "en": {
+          "label": "English",
+          "f1": 0.8916
+        },
+        "en-kn": {
+          "label": "Mixed-language",
+          "f1": 0.4731
+        },
+        "name": {
+          "label": "Name",
+          "f1": 0.6253
+        },
+        "location": {
+          "label": "Location",
+          "f1": 0.4262
+        },
+        "other": {
+          "label": "Other",
+          "f1": 0.2065
+        }
+      }
+    },
+    "normalized": {
+      "labels": [
+        "kn",
+        "en",
+        "en-kn",
+        "name",
+        "location",
+        "other"
+      ],
+      "accuracy": 0.8123,
+      "precision_macro": 0.5592,
+      "recall_macro": 0.6469,
+      "f1_macro": 0.5818,
+      "precision_weighted": 0.8573,
+      "recall_weighted": 0.8123,
+      "f1_weighted": 0.831,
+      "confusion_matrix": [
+        [
+          1808,
+          72,
+          64,
+          111,
+          10,
+          128
+        ],
+        [
+          92,
+          1564,
+          47,
+          25,
+          2,
+          77
+        ],
+        [
+          15,
+          9,
+          66,
+          0,
+          1,
+          2
+        ],
+        [
+          52,
+          23,
+          6,
+          226,
+          5,
+          42
+        ],
+        [
+          8,
+          2,
+          0,
+          1,
+          13,
+          6
+        ],
+        [
+          27,
+          25,
+          0,
+          7,
+          0,
+          41
+        ]
+      ],
+      "classification_report_dict": {
+        "kn": {
+          "precision": 0.903096903096903,
+          "recall": 0.8244414044687642,
+          "f1-score": 0.8619785458879619,
+          "support": 2193.0
+        },
+        "en": {
+          "precision": 0.9227138643067847,
+          "recall": 0.8655229662423907,
+          "f1-score": 0.8932038834951457,
+          "support": 1807.0
+        },
+        "en-kn": {
+          "precision": 0.36065573770491804,
+          "recall": 0.7096774193548387,
+          "f1-score": 0.4782608695652174,
+          "support": 93.0
+        },
+        "name": {
+          "precision": 0.6108108108108108,
+          "recall": 0.6384180790960452,
+          "f1-score": 0.6243093922651933,
+          "support": 354.0
+        },
+        "location": {
+          "precision": 0.41935483870967744,
+          "recall": 0.43333333333333335,
+          "f1-score": 0.4262295081967213,
+          "support": 30.0
+        },
+        "other": {
+          "precision": 0.13851351351351351,
+          "recall": 0.41,
+          "f1-score": 0.20707070707070707,
+          "support": 100.0
+        },
+        "accuracy": 0.8123224819750928,
+        "macro avg": {
+          "precision": 0.5591909446904346,
+          "recall": 0.6468988670825621,
+          "f1-score": 0.5818421510801578,
+          "support": 4577.0
+        },
+        "weighted avg": {
+          "precision": 0.857337878182236,
+          "recall": 0.8123224819750928,
+          "f1-score": 0.8309626633804772,
+          "support": 4577.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n          kn       0.90      0.82      0.86      2193\n          en       0.92      0.87      0.89      1807\n       en-kn       0.36      0.71      0.48        93\n        name       0.61      0.64      0.62       354\n    location       0.42      0.43      0.43        30\n       other       0.14      0.41      0.21       100\n\n    accuracy                           0.81      4577\n   macro avg       0.56      0.65      0.58      4577\nweighted avg       0.86      0.81      0.83      4577\n",
+      "per_class": {
+        "kn": {
+          "label": "Kannada",
+          "f1": 0.862
+        },
+        "en": {
+          "label": "English",
+          "f1": 0.8932
+        },
+        "en-kn": {
+          "label": "Mixed-language",
+          "f1": 0.4783
+        },
+        "name": {
+          "label": "Name",
+          "f1": 0.6243
+        },
+        "location": {
+          "label": "Location",
+          "f1": 0.4262
+        },
+        "other": {
+          "label": "Other",
+          "f1": 0.2071
+        }
+      }
+    },
+    "changed_train_words": 385,
+    "changed_test_words": 123,
+    "delta": {
+      "accuracy": 0.0019,
+      "macro_f1": 0.0014
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "dataset_audits": [
+    {
+      "name": "Sentiment",
+      "train_samples": 5874,
+      "test_samples": 661,
+      "train_class_distribution": {
+        "Positive": 3160,
+        "Neutral": 1374,
+        "Negative": 1340
+      },
+      "test_class_distribution": {
+        "Positive": 358,
+        "Neutral": 159,
+        "Negative": 144
+      },
+      "train_test_exact_overlap_count": 19,
+      "train_test_overlap_examples": [
+        "china avru nan shata",
+        "gta 5 bro",
+        "guru ninge naanu dodda fan",
+        "jai d boss",
+        "javari tippa superb ri",
+        "le nimmouna thullagaa naayi tunni saabarige huttida midarimagane",
+        "nam kannada songs yavglu super hit",
+        "slow poison song annoru like maadi",
+        "spr song",
+        "super anna",
+        "super creative kannadiga",
+        "super movie",
+        "super movie guru",
+        "super song",
+        "super song guru",
+        "super super boss",
+        "super \u0ca4\u0cca\u0c97\u0cb0\u0cbf \u0ca4\u0cbf\u0caa\u0ccd\u0caa",
+        "supper  guru",
+        "\u0c9a\u0c82\u0ca6\u0ca8\u0ccd \u0cb6\u0cc6\u0c9f\u0ccd\u0c9f\u0cbf \u0c9f\u0ccd\u0cb0\u0cca\u0cb2\u0ccd \u0cb5\u0cbf\u0ca1\u0cbf\u0caf\u0ccb \u0ca8\u0cc0\u0cb5\u0cc1 \u0ca8\u0ccb\u0ca1\u0cbf \u0ca8\u0cc6\u0c97\u0ca1\u0ccd\u0ca1\u0cc6 \u0c87\u0ca6\u0ccd\u0cb0\u0cc6 \u0ca8\u0cbe\u0cb5\u0ccd \u0c97\u0ccd\u0caf\u0cbe\u0cb0\u0c82\u0c9f\u0cbf"
+      ],
+      "train_duplicate_count": 223,
+      "test_duplicate_count": 5
+    },
+    {
+      "name": "Toxicity",
+      "train_samples": 5279,
+      "test_samples": 592,
+      "train_class_distribution": {
+        "Non-toxic language": 3969,
+        "Abusive language": 553,
+        "Toxic language": 512,
+        "Offensive language": 245
+      },
+      "test_class_distribution": {
+        "Non-toxic language": 426,
+        "Abusive language": 75,
+        "Toxic language": 58,
+        "Offensive language": 33
+      },
+      "train_test_exact_overlap_count": 13,
+      "train_test_overlap_examples": [
+        "#dboss  \u0ca6\u0cb0\u0ccd\u0cb6\u0ca8\u0ccd \u0c85\u0ca3\u0ccd\u0ca3\u0ca8 \u0c85\u0cad\u0cbf\u0cae\u0cbe\u0ca8\u0cbf\u0c97\u0cb3 \u0c95\u0ca1\u0cc6 \u0c87\u0c82\u0ca6 all the best",
+        "spr song",
+        "super  song",
+        "super  songs",
+        "super guru",
+        "super song",
+        "super song guru",
+        "super song sir",
+        "\u0c87\u0ca6\u0cc1 \u0c9a\u0cb0\u0cbf\u0ca4\u0ccd\u0cb0\u0cc6 \u0cb8\u0cc3\u0cb7\u0ccd\u0c9f\u0cbf\u0cb8\u0cca \u0c85\u0cb5\u0ca4\u0cbe\u0cb0",
+        "\u0c87\u0ca6\u0cc1 \u0c9a\u0cb0\u0cbf\u0ca4\u0ccd\u0cb0\u0cc6 \u0cb8\u0cc3\u0cb7\u0ccd\u0c9f\u0cbf\u0cb8\u0cca \u0c85\u0cb5\u0ca4\u0cbe\u0cb0....",
+        "\u0c87\u0ca6\u0cc1 \u0c9a\u0cb0\u0cbf\u0ca4\u0ccd\u0cb0\u0cc6 \u0cb8\u0cc3\u0cb7\u0ccd\u0c9f\u0cbf\u0cb8\u0ccb \u0c85\u0cb5\u0ca4\u0cbe\u0cb0",
+        "\u0c9a\u0c82\u0ca6\u0ca8\u0ccd \u0cb6\u0cc6\u0c9f\u0ccd\u0c9f\u0cbf \u0c9f\u0ccd\u0cb0\u0cca\u0cb2\u0ccd \u0cb5\u0cbf\u0ca1\u0cbf\u0caf\u0ccb \u0ca8\u0cc0\u0cb5\u0cc1 \u0ca8\u0ccb\u0ca1\u0cbf \u0ca8\u0cc6\u0c97\u0ca1\u0ccd\u0ca1\u0cc6 \u0c87\u0ca6\u0ccd\u0cb0\u0cc6 \u0ca8\u0cbe\u0cb5\u0ccd \u0c97\u0ccd\u0caf\u0cbe\u0cb0\u0c82\u0c9f\u0cbf",
+        "\u0c9a\u0cae\u0caf\u0ccd\u0caf \u0cae\u0cc7\u0cb8\u0ccd\u0c9f\u0ccd\u0cb0\u0cc1 \u0c85\u0cb5\u0cb0 \u0c86\u0cb6\u0cc0\u0cb0\u0ccd\u0cb5\u0cbe\u0ca6 \u0caf\u0cbe\u0cb5\u0cbe\u0c97\u0cb2\u0cc2 \u0c87\u0cb0\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6 \u0ca8\u0cbf\u0cae\u0ccd\u0cae\u0cb2\u0ccd\u0cb2\u0cbf \u0cb8\u0ccd\u0cb5\u0cbe\u0cad\u0cbf\u0cae\u0cbe\u0ca8 \u0c87\u0ca6\u0cc6 \u0c86\u0c97\u0cc1 \u0ca8\u0cbf\u0cae\u0ccd\u0cae\u0cb2\u0ccd\u0cb2\u0cbf \u0c92\u0c82\u0ca6\u0cc1 \u0c9b\u0cb2 \u0c87\u0ca6\u0cc6"
+      ],
+      "train_duplicate_count": 202,
+      "test_duplicate_count": 5
+    },
+    {
+      "name": "Emotion Demonstration",
+      "train_samples": 240,
+      "test_samples": 0,
+      "train_class_distribution": {
+        "Happiness": 40,
+        "Sadness": 40,
+        "Anger": 40,
+        "Fear": 40,
+        "Excitement": 40,
+        "Neutral": 40
+      },
+      "test_class_distribution": {},
+      "train_test_exact_overlap_count": 0,
+      "train_duplicate_count": 0,
+      "test_duplicate_count": 0,
+      "is_demo_dataset": true
+    }
+  ],
+  "cross_validation": {
+    "Sentiment": {
+      "folds": 5,
+      "accuracy_mean": 0.7079,
+      "accuracy_std": 0.0125,
+      "f1_macro_mean": 0.6573,
+      "f1_macro_std": 0.0162,
+      "majority_baseline": {
+        "accuracy": 0.5379,
+        "macro_f1": 0.2332
+      }
+    },
+    "Toxicity": {
+      "folds": 5,
+      "accuracy_mean": 0.8138,
+      "accuracy_std": 0.0067,
+      "f1_macro_mean": 0.4797,
+      "f1_macro_std": 0.0234,
+      "majority_baseline": {
+        "accuracy": 0.7519,
+        "macro_f1": 0.2146
+      }
+    },
+    "Emotion": {
+      "folds": 5,
+      "accuracy_mean": 0.6167,
+      "accuracy_std": 0.0212,
+      "f1_macro_mean": 0.6183,
+      "f1_macro_std": 0.0247,
+      "majority_baseline": {
+        "accuracy": 0.1667,
+        "macro_f1": 0.0476
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+text,gold_label,predicted_label
+"ನಾಳೆ ಪ್ರವಾಸಕ್ಕೆ ಹೋಗ್ತಿದ್ದೀವಿ, ತುಂಬಾ ಎಕ್ಸೈಟ್ ಆಗಿದ್ದೀನಿ",Excitement,Fear
+"Result announcement innu 10 mins alli, heart beating fast",Excitement,Neutral
+Ninna assignment submit madidya,Neutral,Anger
+"ಗೆಳೆಯ ದೂರ ಹೋಗುತ್ತಿದ್ದಾನೆ, ತುಂಬಾ ಕಷ್ಟ ಆಗುತ್ತಿದೆ",Sadness,Fear
+"Road ella gundi ide, yaaru repair madthilla",Anger,Excitement
+Interview ge hogoke munche kai kaalu nadugutte,Fear,Neutral
+"ನಮ್ಮ ಟೀಮ್ ಗೆದ್ದಿದೆ, ತುಂಬಾ ಸಂತೋಷ",Happiness,Anger
+Hospital ICU horage wait maduvaga tumba bhaya aaythu,Fear,Happiness
+Ninna jothe mathadidre tumba olle anisutte,Happiness,Sadness
+"Wallet kaleduhoythu, ella cards block madbeku",Sadness,Happiness
+"Weather dull agide, nanagu tumba lonely anisutte",Sadness,Happiness
+Rainy season alli bisi bisi bajji thinno maja ne bere,Happiness,Neutral
+"Flight turbulence tumba joragittu, ellaru hedaridru",Fear,Happiness
+"Nanna tamma degree pass madida, proud moment",Happiness,Sadness
+Email check madi reply kalsi,Neutral,Anger
+Ivattu yaako manassige tumba duka agide,Sadness,Happiness
+"Auto driver double charge kelthiddane, greedy people",Anger,Neutral
+"Earthquake tremor anisthu, ellaru horage odidvi",Fear,Excitement
