@@ -173,6 +173,30 @@ def test_accuracy_confidence_interval_is_reported() -> None:
     assert 0.0 <= lower <= upper <= 1.0
 
 
+def test_native_speaker_review_update(tmp_path) -> None:
+    from evaluation.native_review import update_review_row, validate_review_csv
+
+    path = tmp_path / "human.csv"
+    path.write_text(
+        "original_message,expected_meaning,native_speaker_review_status,reviewer,review_notes\n"
+        "Nange Python kalibeku,I want to learn Python,needs_native_speaker_review,,\n",
+        encoding="utf-8",
+    )
+
+    result = update_review_row(
+        path,
+        0,
+        reviewer="KS",
+        status="reviewed",
+        review_notes="Natural and clear",
+        corrections={"expected_meaning": "I want to learn Python"},
+    )
+
+    assert result["reviewed"] == 1
+    assert result["pending"] == 0
+    assert validate_review_csv(path)["reviewed"] == 1
+
+
 def test_missing_ollama_graceful_handling() -> None:
     status = get_ollama_status()
     assert isinstance(status, OllamaStatus)

@@ -28,6 +28,7 @@ from evaluation.metrics import (
     load_all_model_metrics,
     plot_confusion_matrix,
 )
+from evaluation.native_review import REVIEW_STATUSES, update_review_row, validate_review_csv
 from evaluation.research_experiment import (
     load_normalization_examples,
     load_normalization_experiment,
@@ -725,10 +726,117 @@ def render_model_evaluation() -> None:
         st.subheader("Native-speaker evaluation and normalization review")
         st.write(f"Human evaluation examples: {len(human)} total, {len(reviewed)} reviewed, {pending} pending. Normalization examples: {len(pd.read_csv(normalization_review_path)) if normalization_review_path.exists() else 0} seeded for review.")
         if reviewed.empty:
-            st.info("No native-speaker-reviewed examples are available yet; human evaluation metrics are not reported. Reviewers can fill the CSV files in dataset/.")
-        st.dataframe(human, width="stretch", hide_index=True)
+            st.info("No native-speaker-reviewed examples are available yet; human evaluation metrics are not reported.")
+
+        review_tab, data_tab = st.tabs(["Human review", "Review data"])
+        with review_tab:
+            st.caption("Complete a row only as a qualified Kannada speaker. Corrected values are saved directly to the review CSV.")
+            row_label = st.selectbox(
+                "Example",
+                human.index.tolist(),
+                format_func=lambda index: f"{index + 1}. {human.loc[index, 'original_message']}",
+                key="native_human_review_row",
+            )
+            row = human.loc[row_label]
+            st.write(f"**Original:** {row['original_message']}")
+            st.write(f"**Expected meaning:** {row['expected_meaning']}")
+            st.write(f"**Intent:** {row['intent']}  |  **Language:** {row['language_category']}")
+            st.write(f"**Clarification behavior:** {row['expected_clarification_behavior']}")
+            with st.form("native_human_review_form"):
+                reviewer = st.text_input("Reviewer initials or identifier", value=str(row["reviewer"]))
+                corrected_meaning = st.text_area(
+                    "Approved or corrected meaning",
+                    value=str(row["expected_meaning"]),
+                )
+                status = st.selectbox(
+                    "Review status",
+                    REVIEW_STATUSES,
+                    index=REVIEW_STATUSES.index(str(row["native_speaker_review_status"]))
+                    if str(row["native_speaker_review_status"]) in REVIEW_STATUSES
+                    else 0,
+                )
+                notes = st.text_area("Review notes", value=str(row["review_notes"]))
+                save_review = st.form_submit_button("Save native-speaker review")
+            if save_review:
+                try:
+                    validate_review_csv(human_eval_path)
+                    update_review_row(
+                        human_eval_path,
+                        int(row_label),
+                        reviewer=reviewer,
+                        status=status,
+                        review_notes=notes,
+                        corrections={"expected_meaning": corrected_meaning.strip()},
+                    )
+                    st.success(f"Saved review for example {int(row_label) + 1}.")
+                    st.rerun()
+                except (ValueError, IndexError, pd.errors.ParserError) as exc:
+                    st.error(f"Could not save review: {exc}")
+        with data_tab:
+            st.dataframe(human, width="stretch", hide_index=True)
     if normalization_review_path.exists():
-        st.dataframe(pd.read_csv(normalization_review_path), width="stretch", hide_index=True)
+        normalization = pd.read_csv(normalization_review_path).fillna("")
+        normalization_reviewed = normalization[
+            normalization["native_speaker_review_status"].astype(str).str.casefold().eq("reviewed")
+        ]
+        st.subheader("Normalization native-speaker review")
+        st.write(
+            f"{len(normalization_reviewed)} of {len(normalization)} normalization examples reviewed."
+        )
+        normalization_tab, normalization_data_tab = st.tabs(
+            ["Normalization review", "Normalization data"]
+        )
+        with normalization_tab:
+            row_label = st.selectbox(
+                "Normalization example",
+                normalization.index.tolist(),
+                format_func=lambda index: f"{index + 1}. {normalization.loc[index, 'original_text']}",
+                key="native_normalization_review_row",
+            )
+            row = normalization.loc[row_label]
+            st.write(f"**Original:** {row['original_text']}")
+            st.write(f"**Intended meaning:** {row['intended_meaning']}")
+            with st.form("native_normalization_review_form"):
+                reviewer = st.text_input(
+                    "Reviewer initials or identifier",
+                    value=str(row["reviewer"]),
+                    key="normalization_reviewer",
+                )
+                corrected_normalization = st.text_area(
+                    "Approved normalized text",
+                    value=str(row["expected_normalized_text"]),
+                    key="corrected_normalization",
+                )
+                status = st.selectbox(
+                    "Review status",
+                    REVIEW_STATUSES,
+                    index=REVIEW_STATUSES.index(str(row["native_speaker_review_status"]))
+                    if str(row["native_speaker_review_status"]) in REVIEW_STATUSES
+                    else 0,
+                    key="normalization_review_status",
+                )
+                notes = st.text_area(
+                    "Review notes",
+                    value=str(row["review_notes"]),
+                    key="normalization_review_notes",
+                )
+                save_review = st.form_submit_button("Save normalization review")
+            if save_review:
+                try:
+                    update_review_row(
+                        normalization_review_path,
+                        int(row_label),
+                        reviewer=reviewer,
+                        status=status,
+                        review_notes=notes,
+                        corrections={"expected_normalized_text": corrected_normalization.strip()},
+                    )
+                    st.success(f"Saved normalization review for example {int(row_label) + 1}.")
+                    st.rerun()
+                except (ValueError, IndexError, pd.errors.ParserError) as exc:
+                    st.error(f"Could not save review: {exc}")
+        with normalization_data_tab:
+            st.dataframe(normalization, width="stretch", hide_index=True)
     if not all_metrics:
         st.warning("No saved evaluation reports found in `models/`.")
         if st.button("Train & Evaluate All Models", type="primary"):
